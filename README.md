@@ -1,3 +1,4 @@
+
 # Module 6 — Pre-trained LLM Workflow (Option B)
 
 ODU Generative AI | Weekly Technical Assignment
@@ -64,7 +65,7 @@ The notebook compares prompting, RAG, LoRA, and full fine-tuning. RAG is the sel
 
 ```text
 README.md
-Module6_OptionB.ipynb
+Module6_OptionB.ipynb                 # Executed notebook
 module6_outputs/                       # Created when the notebook runs
 ├── decoding.csv                       # Nine generated responses and metrics
 ├── decoding.png                       # Response length comparison
@@ -75,9 +76,38 @@ module6_outputs/                       # Created when the notebook runs
 └── Module6_Technical_Report.pdf        # Run-derived technical write-up
 ```
 
-## Submission
+## Experimental results
 
-Submit the executed notebook (or a public repository link with reproduction instructions) and the required 1–2-page PDF write-up. The notebook generates a report using actual run outputs; review it for qualitative interpretation and verify the page count before submission.
+### Decoding results
+
+| Prompt | Greedy tokens | Temperature tokens | Nucleus tokens |
+|---|---:|---:|---:|
+| Lunar phases | 100 | 83 | 100 |
+| Black holes | 82 | 78 | 52 |
+| Mars | 96 | 100 | 100 |
+| Mean | 92.7 | 87.0 | 84.0 |
+
+Mean inference times were 20.96, 20.26, and 21.38 seconds for greedy, temperature, and nucleus decoding, respectively. Four responses reached the 100-token limit. The model produced fluent but sometimes incorrect explanations, including misconceptions about lunar phases. Sampling changed response length and wording but did not consistently improve factual accuracy.
+
+### Prompt sensitivity results
+
+The five-year-old gravity explanation used a falling-ball example (60 tokens). The graduate-student explanation introduced mass and distance (78 tokens), but remained relatively basic and exceeded the requested three sentences. This illustrates instruction conditioning and imperfect instruction following without weight updates.
+
+### RAG results
+
+| Rank | Document | Cosine similarity |
+|---|---|---:|
+| 1 | D2 — Calibration duration | 0.7692 |
+| 2 | D1 — Calibration lamp | 0.7379 |
+| 3 | D7 — Solar exhibit (distractor) | 0.3241 |
+
+| Target fact | Without retrieval | With retrieval |
+|---|---|---|
+| Lamp name | Calibration Lamp | Lumen-7 |
+| Cycle duration | 10 days | 47 minutes |
+| Target facts matched | 0/2 | 2/2 |
+
+Both relevant documents ranked above all six distractors. Retrieval improved target fact matching from 0% to 100% on this single fictional query. This is not a general accuracy benchmark. The experiment demonstrates grounding with external evidence; attention weights were not directly measured.
 
 ## References
 
@@ -88,5 +118,5 @@ Submit the executed notebook (or a public repository link with reproduction inst
 
 ## Execution status
 
-This README documents the supplied notebook's implementation. Successful execution and experimental results must be confirmed in the target environment; no unverified performance or accuracy results are reported here.
+The submitted notebook `Module6_OptionB.ipynb` contains seven executed code cells with sequential execution counts (1–7) and no recorded execution errors. The exported CSV files contain all nine decoding responses, both prompt sensitivity responses, eight retrieval scores, and both RAG responses. Results were checked against the exported data and saved notebook; the model was not independently rerun. Timing and sampled outputs may vary across environments.
 
