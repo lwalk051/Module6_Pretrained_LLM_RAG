@@ -1,0 +1,3 @@
+condition,answer,tokens,seconds,lamp_match,duration_match,fact_matches
+Without retrieval,"At the fictional Aurora observatory, the calibration lamp is called the ""Calibration Lamp"" and the telescope calibration cycle is typically 10 days.",31,7.48,False,False,0
+With retrieval,"The calibration lamp at the fictional Aurora observatory is called Lumen-7, and the telescope calibration cycle lasts exactly 47 minutes.",29,7.38,True,True,2
